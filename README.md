@@ -2,7 +2,7 @@
 
 <h2 align="center">Lightweight and powerful control panel for the modern web — by Codecloud.BD</h2>
 
-<p align="center"><img src="docs/panel-screenshot.png" alt="CodeCloudBD Panel" width="900"></p>
+<p align="center"><img src="docs/CodeCloudBD%20Panel%20screenshot.png" alt="CodeCloudBD Panel" width="900"></p>
 
 <p align="center">Maintained by <a href="https://bdsojib.pro.bd">Sojib Khan / Codecloud.BD</a> with
 CodeCloudBD branding: navy/teal modern theme, logo and naming.</p>
