@@ -1,3 +1,21 @@
+<h1 align="center">CodeCloudBD Panel</h1>
+
+<h2 align="center">Lightweight and powerful control panel for the modern web — by Codecloud.BD</h2>
+
+<p align="center"><strong>CodeCloudBD Panel</strong> is a branded fork of the
+<a href="https://github.com/hestiacp/hestiacp">Hestia Control Panel (HestiaCP)</a>,
+maintained by <a href="https://bdsojib.pro.bd">Sojib Khan / Codecloud.BD</a> with
+CodeCloudBD branding (navy/teal theme, logo and naming). All core panel
+functionality comes from the upstream HestiaCP project.</p>
+
+> **License & attribution:** This project is a fork of HestiaCP and remains
+> licensed under the **GNU General Public License v3 (GPL v3)**, the same
+> license as upstream. HestiaCP copyright notices and attribution are kept
+> intact. HestiaCP itself is based on the VestaCP project. This fork is not
+> affiliated with or endorsed by the HestiaCP project.
+
+---
+
 <h1 align="center"><a href="https://www.hestiacp.com/">Hestia Control Panel</a></h1>
 
 ![HestiaCP Web Interface screenshot](https://storage.hestiacp.com/hestiascreen.png)
