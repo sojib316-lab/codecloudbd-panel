@@ -1,201 +1,14 @@
 <div id="token" token="<?= $_SESSION["token"] ?>"></div>
 
-<div class="cc-layout">
-<aside class="cc-sidebar">
-  <a href="/" class="cc-brand" title="<?= htmlentities($_SESSION["APP_NAME"]) ?>"><span class="cc-brand-mark">C</span><span class="cc-brand-name">CodeCloud<b>BD</b></span></a>
-  <div class="cc-nav-label">Menu</div>
-	<nav x-data="{ open: true }" class="main-menu cc-nav">
-		<div class="container">
-			<button x-on:click="open = !open" type="button" class="main-menu-toggle">
-				<i class="fas fa-bars"></i>
-				<span
-					x-text="open ? '<?= _("Collapse main menu") ?>' : '<?= _("Expand main menu") ?>'"
-					class="main-menu-toggle-label"
-				>
-					<?= _("Expand main menu") ?>
-				</span>
-			</button>
-			<ul x-cloak x-show="open" class="main-menu-list">
+<header class="app-header">
 
-				<!-- Users tab -->
-				<?php if ($_SESSION["userContext"] == "admin" && $_SESSION["look"] === "") { ?>
-					<?php if ($_SESSION["user"] !== $_SESSION["ROOT_USER"] && $_SESSION["POLICY_SYSTEM_HIDE_ADMIN"] === "yes") {
-     	$user_count = $panel[$user]["U_USERS"] - 1;
-     } else {
-     	$user_count = $panel[$user]["U_USERS"];
-     } ?>
-					<li class="main-menu-item">
-						<a class="main-menu-item-link <?php if (in_array($TAB, ["USER", "LOG"])) {
-      	echo "active";
-      } ?>" href="/list/user/" title="<?= _("Users") ?>: <?= $user_count ?>&#13;<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_USERS"] ?>">
-							<p class="main-menu-item-label"><?= _("Users") ?><i class="fas fa-users"></i></p>
-							<ul class="main-menu-stats">
-								<li>
-									<?= _("Users") ?>: <?= htmlspecialchars($user_count) ?>
-								</li>
-								<li>
-									<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_USERS"] ?>
-								</li>
-							</ul>
-						</a>
-					</li>
-				<?php } ?>
+	<div class="top-bar">
+		<div class="container top-bar-inner">
 
-				<!-- Web tab -->
-				<?php if (isset($_SESSION["WEB_SYSTEM"]) && !empty($_SESSION["WEB_SYSTEM"])) { ?>
-					<?php if ($panel[$user]["WEB_DOMAINS"] != "0") { ?>
-						<li class="main-menu-item">
-							<a class="main-menu-item-link <?php if ($TAB == "WEB") {
-       	echo "active";
-       } ?>" href="/list/web/" title="<?= _("Domains") ?>: <?= $panel[$user]["U_WEB_DOMAINS"] ?>&#13;<?= _("Aliases") ?>: <?= $panel[$user]["U_WEB_ALIASES"] ?>&#13;<?= _("Limit") ?>: <?= $panel[
-	$user
-]["WEB_DOMAINS"] == "unlimited"
-	? "∞"
-	: $panel[$user]["WEB_DOMAINS"] ?>&#13;<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_WEB"] ?>">
-								<p class="main-menu-item-label"><?= _("Websites") ?><i class="fas fa-earth-americas"></i></p>
-								<ul class="main-menu-stats">
-									<li>
-										<?= _("Domains") ?>: <?= $panel[$user]["U_WEB_DOMAINS"] ?> / <?= $panel[$user]["WEB_DOMAINS"] == "unlimited" ? "<span class=\"u-text-bold\">∞</span>" : $panel[$user]["WEB_DOMAINS"] ?> (<?= $panel[
- 	$user
- ]["SUSPENDED_WEB"] ?>)
-									</li>
-									<li>
-										<?= _("Aliases") ?>: <?= $panel[$user]["U_WEB_ALIASES"] ?> / <?= $panel[$user]["WEB_ALIASES"] == "unlimited" || $panel[$user]["WEB_DOMAINS"] == "unlimited"
- 	? "<span class=\"u-text-bold\">∞</span>"
- 	: $panel[$user]["WEB_ALIASES"] * $panel[$user]["WEB_DOMAINS"] ?>
-									</li>
-								</ul>
-							</a>
-						</li>
-					<?php } ?>
-				<?php } ?>
+			<!-- Logo / Usage Statistics wrapper -->
+			<div class="top-bar-left">
 
-				<!-- DNS tab -->
-				<?php if (isset($_SESSION["DNS_SYSTEM"]) && !empty($_SESSION["DNS_SYSTEM"])) { ?>
-					<?php if ($panel[$user]["DNS_DOMAINS"] != "0") { ?>
-						<li class="main-menu-item">
-							<a class="main-menu-item-link <?php if ($TAB == "DNS") {
-       	echo "active";
-       } ?>" href="/list/dns/" title="<?= _("Domains") ?>: <?= $panel[$user]["U_DNS_DOMAINS"] ?>&#13;<?= _("Limit") ?>: <?= $panel[$user]["DNS_DOMAINS"] == "unlimited"
-	? "∞"
-	: $panel[$user]["DNS_DOMAINS"] ?>&#13;<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_DNS"] ?>">
-								<p class="main-menu-item-label"><?= _("DNS") ?><i class="fas fa-book-atlas"></i></p>
-								<ul class="main-menu-stats">
-									<li>
-										<?= _("Zones") ?>: <?= $panel[$user]["U_DNS_DOMAINS"] ?> / <?= $panel[$user]["DNS_DOMAINS"] == "unlimited" ? "<span class=\"u-text-bold\">∞</span>" : $panel[$user]["DNS_DOMAINS"] ?> (<?= $panel[
- 	$user
- ]["SUSPENDED_DNS"] ?>)
-									</li>
-									<li>
-										<?= _("Records") ?>: <?= $panel[$user]["U_DNS_RECORDS"] ?> / <?= $panel[$user]["DNS_RECORDS"] == "unlimited" || $panel[$user]["DNS_DOMAINS"] == "unlimited"
- 	? "<span class=\"u-text-bold\">∞</span>"
- 	: $panel[$user]["DNS_RECORDS"] * $panel[$user]["DNS_DOMAINS"] ?>
-									</li>
-								</ul>
-							</a>
-						</li>
-					<?php } ?>
-				<?php } ?>
-
-				<!-- Mail tab -->
-				<?php if (isset($_SESSION["MAIL_SYSTEM"]) && !empty($_SESSION["MAIL_SYSTEM"])) { ?>
-					<?php if ($panel[$user]["MAIL_DOMAINS"] != "0") { ?>
-						<li class="main-menu-item">
-							<a class="main-menu-item-link <?php if ($TAB == "MAIL") {
-       	echo "active";
-       } ?>" href="/list/mail/" title="<?= _("Domains") ?>: <?= $panel[$user]["U_MAIL_DOMAINS"] ?>&#13;<?= _("Limit") ?>: <?= $panel[$user]["MAIL_DOMAINS"] == "unlimited"
-	? "∞"
-	: $panel[$user]["MAIL_DOMAINS"] ?>&#13;<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_MAIL"] ?>">
-								<p class="main-menu-item-label"><?= _("Email") ?><i class="fas fa-envelopes-bulk"></i></p>
-								<ul class="main-menu-stats">
-									<li>
-										<?= _("Domains") ?>: <?= $panel[$user]["U_MAIL_DOMAINS"] ?> / <?= $panel[$user]["MAIL_DOMAINS"] == "unlimited" ? "<span class=\"u-text-bold\">∞</span>" : $panel[$user]["MAIL_DOMAINS"] ?> (<?= $panel[
- 	$user
- ]["SUSPENDED_MAIL"] ?>)
-									</li>
-									<li>
-										<?= _("Accounts") ?>: <?= $panel[$user]["U_MAIL_ACCOUNTS"] ?> / <?= $panel[$user]["MAIL_ACCOUNTS"] == "unlimited" || $panel[$user]["MAIL_DOMAINS"] == "unlimited"
- 	? "<span class=\"u-text-bold\">∞</span>"
- 	: $panel[$user]["MAIL_ACCOUNTS"] * $panel[$user]["MAIL_DOMAINS"] ?>
-									</li>
-								</ul>
-							</a>
-						</li>
-					<?php } ?>
-				<?php } ?>
-
-				<!-- Databases tab -->
-				<?php if (isset($_SESSION["DB_SYSTEM"]) && !empty($_SESSION["DB_SYSTEM"])) { ?>
-					<?php if ($panel[$user]["DATABASES"] != "0") { ?>
-						<li class="main-menu-item">
-							<a class="main-menu-item-link <?php if ($TAB == "DB") {
-       	echo "active";
-       } ?>" href="/list/db/" title="<?= _("Databases") ?>: <?= $panel[$user]["U_DATABASES"] ?>&#13;<?= _("Limit") ?>: <?= $panel[$user]["DATABASES"] == "unlimited"
-	? "∞"
-	: $panel[$user]["DATABASES"] ?>&#13;<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_DB"] ?>">
-								<p class="main-menu-item-label"><?= _("Databases") ?><i class="fas fa-database"></i></p>
-								<ul class="main-menu-stats">
-									<li>
-										<?= _("Databases") ?>: <?= $panel[$user]["U_DATABASES"] ?> / <?= $panel[$user]["DATABASES"] == "unlimited" ? "<span class=\"u-text-bold\">∞</span>" : $panel[$user]["DATABASES"] ?> (<?= $panel[$user][
- 	"SUSPENDED_DB"
- ] ?>)
-									</li>
-								</ul>
-							</a>
-						</li>
-					<?php } ?>
-				<?php } ?>
-
-				<!-- Cron tab -->
-				<?php if (isset($_SESSION["CRON_SYSTEM"]) && !empty($_SESSION["CRON_SYSTEM"])) { ?>
-					<?php if ($panel[$user]["CRON_JOBS"] != "0") { ?>
-						<li class="main-menu-item">
-							<a class="main-menu-item-link <?php if ($TAB == "CRON") {
-       	echo "active";
-       } ?>" href="/list/cron/" title="<?= _("Jobs") ?>: <?= $panel[$user]["U_CRON_JOBS"] ?>&#13;<?= _("Limit") ?>: <?= $panel[$user]["CRON_JOBS"] == "unlimited"
-	? "∞"
-	: $panel[$user]["CRON_JOBS"] ?>&#13;<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_CRON"] ?>">
-								<p class="main-menu-item-label"><?= _("Cron Jobs") ?><i class="fas fa-clock"></i></p>
-								<ul class="main-menu-stats">
-									<li>
-										<?= _("Jobs") ?>: <?= $panel[$user]["U_CRON_JOBS"] ?> / <?= $panel[$user]["CRON_JOBS"] == "unlimited" ? "<span class=\"u-text-bold\">∞</span>" : $panel[$user]["CRON_JOBS"] ?> (<?= $panel[$user][
- 	"SUSPENDED_CRON"
- ] ?>)
-									</li>
-								</ul>
-							</a>
-						</li>
-					<?php } ?>
-				<?php } ?>
-
-				<!-- Backups tab -->
-				<?php if (isset($_SESSION["BACKUP_SYSTEM"]) && !empty($_SESSION["BACKUP_SYSTEM"])) { ?>
-					<?php if ($panel[$user]["BACKUPS"] != "0" || $panel[$user]["U_BACKUPS"] != "0" || $panel[$user]["BACKUPS_INCREMENTAL"] == "yes") { ?>
-						<li class="main-menu-item">
-							<a class="main-menu-item-link <?php if ($TAB == "BACKUP") {
-       	echo "active";
-       } ?>" href="/list/backup/" title="<?= _("Backups") ?>: <?= $panel[$user]["U_BACKUPS"] ?>&#13;<?= _("Limit") ?>: <?= $panel[$user]["BACKUPS"] == "unlimited" ? "∞" : $panel[$user]["BACKUPS"] ?><?php if ($panel[$user]["BACKUPS_INCREMENTAL"] == "yes") { ?>&#13;<?= _("Snapshots") ?>: <?= tohtml(($panel[$user]["U_BACKUPS_INCREMENTAL"] ?? "") === "" ? 0 : $panel[$user]["U_BACKUPS_INCREMENTAL"]) ?><?php } ?>">
-								<p class="main-menu-item-label"><?= _("Backups") ?><i class="fas fa-file-zipper"></i></p>
-								<ul class="main-menu-stats">
-									<li>
-										<?= _("Backups") ?>: <?= $panel[$user]["U_BACKUPS"] ?> / <?= $panel[$user]["BACKUPS"] == "unlimited" ? "<span class=\"u-text-bold\">∞</span>" : $panel[$user]["BACKUPS"] ?>
-									</li>
-									<?php if ($panel[$user]["BACKUPS_INCREMENTAL"] == "yes") { ?>
-										<li>
-											<?= _("Snapshots") ?>: <?= tohtml(($panel[$user]["U_BACKUPS_INCREMENTAL"] ?? "") === "" ? 0 : $panel[$user]["U_BACKUPS_INCREMENTAL"]) ?>
-										</li>
-									<?php } ?>
-								</ul>
-							</a>
-						</li>
-					<?php } ?>
-				<?php } ?>
-
-			</ul>
-		</div>
-	</nav>
-
-  <div class="cc-sidebar-foot">				<!-- Logo / Home Button -->
+				<!-- Logo / Home Button -->
 				<a href="/" class="top-bar-logo" title="<?= htmlentities($_SESSION["APP_NAME"]) ?>">
 					<img src="/images/logo-header.svg" alt="<?= htmlentities($_SESSION["APP_NAME"]) ?>" width="54" height="29">
 				</a>
@@ -244,12 +57,9 @@
 				</div>
 
 			</div>
-</div>
-</aside>
-<div class="cc-maincol">
-<header class="cc-topbar">
-  <div class="cc-page-title"><?= htmlspecialchars(ucfirst(strtolower($TAB ?? "Dashboard"))) ?></div>
-  			<div class="top-bar-right">
+
+			<!-- Notifications / Menu wrapper -->
+			<div class="top-bar-right">
 
 				<!-- Notifications -->
 				<?php
@@ -467,5 +277,202 @@
 					</div>
 				</nav>
 
+			</div>
+
+		</div>
+	</div>
+
+	<nav x-data="{ open: false }" class="main-menu">
+		<div class="container">
+			<button x-on:click="open = !open" type="button" class="main-menu-toggle">
+				<i class="fas fa-bars"></i>
+				<span
+					x-text="open ? '<?= _("Collapse main menu") ?>' : '<?= _("Expand main menu") ?>'"
+					class="main-menu-toggle-label"
+				>
+					<?= _("Expand main menu") ?>
+				</span>
+			</button>
+			<ul x-cloak x-show="open" class="main-menu-list">
+
+				<!-- Users tab -->
+				<?php if ($_SESSION["userContext"] == "admin" && $_SESSION["look"] === "") { ?>
+					<?php if ($_SESSION["user"] !== $_SESSION["ROOT_USER"] && $_SESSION["POLICY_SYSTEM_HIDE_ADMIN"] === "yes") {
+     	$user_count = $panel[$user]["U_USERS"] - 1;
+     } else {
+     	$user_count = $panel[$user]["U_USERS"];
+     } ?>
+					<li class="main-menu-item">
+						<a class="main-menu-item-link <?php if (in_array($TAB, ["USER", "LOG"])) {
+      	echo "active";
+      } ?>" href="/list/user/" title="<?= _("Users") ?>: <?= $user_count ?>&#13;<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_USERS"] ?>">
+							<p class="main-menu-item-label"><?= _("USER") ?><i class="fas fa-users"></i></p>
+							<ul class="main-menu-stats">
+								<li>
+									<?= _("Users") ?>: <?= htmlspecialchars($user_count) ?>
+								</li>
+								<li>
+									<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_USERS"] ?>
+								</li>
+							</ul>
+						</a>
+					</li>
+				<?php } ?>
+
+				<!-- Web tab -->
+				<?php if (isset($_SESSION["WEB_SYSTEM"]) && !empty($_SESSION["WEB_SYSTEM"])) { ?>
+					<?php if ($panel[$user]["WEB_DOMAINS"] != "0") { ?>
+						<li class="main-menu-item">
+							<a class="main-menu-item-link <?php if ($TAB == "WEB") {
+       	echo "active";
+       } ?>" href="/list/web/" title="<?= _("Domains") ?>: <?= $panel[$user]["U_WEB_DOMAINS"] ?>&#13;<?= _("Aliases") ?>: <?= $panel[$user]["U_WEB_ALIASES"] ?>&#13;<?= _("Limit") ?>: <?= $panel[
+	$user
+]["WEB_DOMAINS"] == "unlimited"
+	? "∞"
+	: $panel[$user]["WEB_DOMAINS"] ?>&#13;<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_WEB"] ?>">
+								<p class="main-menu-item-label"><?= _("WEB") ?><i class="fas fa-earth-americas"></i></p>
+								<ul class="main-menu-stats">
+									<li>
+										<?= _("Domains") ?>: <?= $panel[$user]["U_WEB_DOMAINS"] ?> / <?= $panel[$user]["WEB_DOMAINS"] == "unlimited" ? "<span class=\"u-text-bold\">∞</span>" : $panel[$user]["WEB_DOMAINS"] ?> (<?= $panel[
+ 	$user
+ ]["SUSPENDED_WEB"] ?>)
+									</li>
+									<li>
+										<?= _("Aliases") ?>: <?= $panel[$user]["U_WEB_ALIASES"] ?> / <?= $panel[$user]["WEB_ALIASES"] == "unlimited" || $panel[$user]["WEB_DOMAINS"] == "unlimited"
+ 	? "<span class=\"u-text-bold\">∞</span>"
+ 	: $panel[$user]["WEB_ALIASES"] * $panel[$user]["WEB_DOMAINS"] ?>
+									</li>
+								</ul>
+							</a>
+						</li>
+					<?php } ?>
+				<?php } ?>
+
+				<!-- DNS tab -->
+				<?php if (isset($_SESSION["DNS_SYSTEM"]) && !empty($_SESSION["DNS_SYSTEM"])) { ?>
+					<?php if ($panel[$user]["DNS_DOMAINS"] != "0") { ?>
+						<li class="main-menu-item">
+							<a class="main-menu-item-link <?php if ($TAB == "DNS") {
+       	echo "active";
+       } ?>" href="/list/dns/" title="<?= _("Domains") ?>: <?= $panel[$user]["U_DNS_DOMAINS"] ?>&#13;<?= _("Limit") ?>: <?= $panel[$user]["DNS_DOMAINS"] == "unlimited"
+	? "∞"
+	: $panel[$user]["DNS_DOMAINS"] ?>&#13;<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_DNS"] ?>">
+								<p class="main-menu-item-label"><?= _("DNS") ?><i class="fas fa-book-atlas"></i></p>
+								<ul class="main-menu-stats">
+									<li>
+										<?= _("Zones") ?>: <?= $panel[$user]["U_DNS_DOMAINS"] ?> / <?= $panel[$user]["DNS_DOMAINS"] == "unlimited" ? "<span class=\"u-text-bold\">∞</span>" : $panel[$user]["DNS_DOMAINS"] ?> (<?= $panel[
+ 	$user
+ ]["SUSPENDED_DNS"] ?>)
+									</li>
+									<li>
+										<?= _("Records") ?>: <?= $panel[$user]["U_DNS_RECORDS"] ?> / <?= $panel[$user]["DNS_RECORDS"] == "unlimited" || $panel[$user]["DNS_DOMAINS"] == "unlimited"
+ 	? "<span class=\"u-text-bold\">∞</span>"
+ 	: $panel[$user]["DNS_RECORDS"] * $panel[$user]["DNS_DOMAINS"] ?>
+									</li>
+								</ul>
+							</a>
+						</li>
+					<?php } ?>
+				<?php } ?>
+
+				<!-- Mail tab -->
+				<?php if (isset($_SESSION["MAIL_SYSTEM"]) && !empty($_SESSION["MAIL_SYSTEM"])) { ?>
+					<?php if ($panel[$user]["MAIL_DOMAINS"] != "0") { ?>
+						<li class="main-menu-item">
+							<a class="main-menu-item-link <?php if ($TAB == "MAIL") {
+       	echo "active";
+       } ?>" href="/list/mail/" title="<?= _("Domains") ?>: <?= $panel[$user]["U_MAIL_DOMAINS"] ?>&#13;<?= _("Limit") ?>: <?= $panel[$user]["MAIL_DOMAINS"] == "unlimited"
+	? "∞"
+	: $panel[$user]["MAIL_DOMAINS"] ?>&#13;<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_MAIL"] ?>">
+								<p class="main-menu-item-label"><?= _("MAIL") ?><i class="fas fa-envelopes-bulk"></i></p>
+								<ul class="main-menu-stats">
+									<li>
+										<?= _("Domains") ?>: <?= $panel[$user]["U_MAIL_DOMAINS"] ?> / <?= $panel[$user]["MAIL_DOMAINS"] == "unlimited" ? "<span class=\"u-text-bold\">∞</span>" : $panel[$user]["MAIL_DOMAINS"] ?> (<?= $panel[
+ 	$user
+ ]["SUSPENDED_MAIL"] ?>)
+									</li>
+									<li>
+										<?= _("Accounts") ?>: <?= $panel[$user]["U_MAIL_ACCOUNTS"] ?> / <?= $panel[$user]["MAIL_ACCOUNTS"] == "unlimited" || $panel[$user]["MAIL_DOMAINS"] == "unlimited"
+ 	? "<span class=\"u-text-bold\">∞</span>"
+ 	: $panel[$user]["MAIL_ACCOUNTS"] * $panel[$user]["MAIL_DOMAINS"] ?>
+									</li>
+								</ul>
+							</a>
+						</li>
+					<?php } ?>
+				<?php } ?>
+
+				<!-- Databases tab -->
+				<?php if (isset($_SESSION["DB_SYSTEM"]) && !empty($_SESSION["DB_SYSTEM"])) { ?>
+					<?php if ($panel[$user]["DATABASES"] != "0") { ?>
+						<li class="main-menu-item">
+							<a class="main-menu-item-link <?php if ($TAB == "DB") {
+       	echo "active";
+       } ?>" href="/list/db/" title="<?= _("Databases") ?>: <?= $panel[$user]["U_DATABASES"] ?>&#13;<?= _("Limit") ?>: <?= $panel[$user]["DATABASES"] == "unlimited"
+	? "∞"
+	: $panel[$user]["DATABASES"] ?>&#13;<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_DB"] ?>">
+								<p class="main-menu-item-label"><?= _("DB") ?><i class="fas fa-database"></i></p>
+								<ul class="main-menu-stats">
+									<li>
+										<?= _("Databases") ?>: <?= $panel[$user]["U_DATABASES"] ?> / <?= $panel[$user]["DATABASES"] == "unlimited" ? "<span class=\"u-text-bold\">∞</span>" : $panel[$user]["DATABASES"] ?> (<?= $panel[$user][
+ 	"SUSPENDED_DB"
+ ] ?>)
+									</li>
+								</ul>
+							</a>
+						</li>
+					<?php } ?>
+				<?php } ?>
+
+				<!-- Cron tab -->
+				<?php if (isset($_SESSION["CRON_SYSTEM"]) && !empty($_SESSION["CRON_SYSTEM"])) { ?>
+					<?php if ($panel[$user]["CRON_JOBS"] != "0") { ?>
+						<li class="main-menu-item">
+							<a class="main-menu-item-link <?php if ($TAB == "CRON") {
+       	echo "active";
+       } ?>" href="/list/cron/" title="<?= _("Jobs") ?>: <?= $panel[$user]["U_CRON_JOBS"] ?>&#13;<?= _("Limit") ?>: <?= $panel[$user]["CRON_JOBS"] == "unlimited"
+	? "∞"
+	: $panel[$user]["CRON_JOBS"] ?>&#13;<?= _("Suspended") ?>: <?= $panel[$user]["SUSPENDED_CRON"] ?>">
+								<p class="main-menu-item-label"><?= _("CRON") ?><i class="fas fa-clock"></i></p>
+								<ul class="main-menu-stats">
+									<li>
+										<?= _("Jobs") ?>: <?= $panel[$user]["U_CRON_JOBS"] ?> / <?= $panel[$user]["CRON_JOBS"] == "unlimited" ? "<span class=\"u-text-bold\">∞</span>" : $panel[$user]["CRON_JOBS"] ?> (<?= $panel[$user][
+ 	"SUSPENDED_CRON"
+ ] ?>)
+									</li>
+								</ul>
+							</a>
+						</li>
+					<?php } ?>
+				<?php } ?>
+
+				<!-- Backups tab -->
+				<?php if (isset($_SESSION["BACKUP_SYSTEM"]) && !empty($_SESSION["BACKUP_SYSTEM"])) { ?>
+					<?php if ($panel[$user]["BACKUPS"] != "0" || $panel[$user]["U_BACKUPS"] != "0" || $panel[$user]["BACKUPS_INCREMENTAL"] == "yes") { ?>
+						<li class="main-menu-item">
+							<a class="main-menu-item-link <?php if ($TAB == "BACKUP") {
+       	echo "active";
+       } ?>" href="/list/backup/" title="<?= _("Backups") ?>: <?= $panel[$user]["U_BACKUPS"] ?>&#13;<?= _("Limit") ?>: <?= $panel[$user]["BACKUPS"] == "unlimited" ? "∞" : $panel[$user]["BACKUPS"] ?><?php if ($panel[$user]["BACKUPS_INCREMENTAL"] == "yes") { ?>&#13;<?= _("Snapshots") ?>: <?= tohtml(($panel[$user]["U_BACKUPS_INCREMENTAL"] ?? "") === "" ? 0 : $panel[$user]["U_BACKUPS_INCREMENTAL"]) ?><?php } ?>">
+								<p class="main-menu-item-label"><?= _("BACKUP") ?><i class="fas fa-file-zipper"></i></p>
+								<ul class="main-menu-stats">
+									<li>
+										<?= _("Backups") ?>: <?= $panel[$user]["U_BACKUPS"] ?> / <?= $panel[$user]["BACKUPS"] == "unlimited" ? "<span class=\"u-text-bold\">∞</span>" : $panel[$user]["BACKUPS"] ?>
+									</li>
+									<?php if ($panel[$user]["BACKUPS_INCREMENTAL"] == "yes") { ?>
+										<li>
+											<?= _("Snapshots") ?>: <?= tohtml(($panel[$user]["U_BACKUPS_INCREMENTAL"] ?? "") === "" ? 0 : $panel[$user]["U_BACKUPS_INCREMENTAL"]) ?>
+										</li>
+									<?php } ?>
+								</ul>
+							</a>
+						</li>
+					<?php } ?>
+				<?php } ?>
+
+			</ul>
+		</div>
+	</nav>
+
 </header>
-<main class="app-content cc-content">
+
+<main class="app-content">
