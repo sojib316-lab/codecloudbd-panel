@@ -1,4 +1,5 @@
 #!/bin/bash
+# CodeCloudBD Panel — branded fork installer (build trigger)
 
 # ======================================================== #
 #
