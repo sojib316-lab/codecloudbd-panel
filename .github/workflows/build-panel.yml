@@ -1,0 +1,67 @@
+name: Build CodeCloudBD Panel package
+
+# Builds ONLY the branded "hestia" .deb (the package that contains the panel
+# UI/branding) from this fork and publishes it to GitHub Releases.
+# hestia-nginx / hestia-php / hestia-web-terminal still come from the
+# upstream apt repository during install (see install/hst-install-*.sh).
+#
+# Based on the upstream "build-hestia" job in .github/workflows/release.yml.
+# UNTESTED on this fork until the first run: if it fails, check the
+# "Build hestia package" step log first.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "bin/**"
+      - "install/**"
+      - "src/deb/hestia/**"
+      - "src/hst_autocompile.sh"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-panel
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build branded hestia .deb (amd64 + arm64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y xz-utils
+
+      - name: Build hestia package
+        run: |
+          cd src
+          sudo env TERM=xterm bash -e ./hst_autocompile.sh --hestia --noinstall --cross --keepbuild '~localsrc'
+
+      - name: Prepare release assets (stable names for the installer)
+        run: |
+          mkdir -p release-assets
+          ls -la /tmp/hestiacp-src/deb/
+          for arch in amd64 arm64; do
+            deb=$(ls /tmp/hestiacp-src/deb/hestia_*_${arch}.deb | head -n1)
+            test -n "$deb"
+            cp "$deb" "release-assets/hestia_${arch}.deb"
+            cp "$deb" "release-assets/$(basename "$deb")"
+          done
+          cd release-assets && sha256sum *.deb > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="build-${{ github.run_number }}"
+          gh release create "$tag" release-assets/* \
+            --title "CodeCloudBD Panel package $tag" \
+            --notes "Branded hestia .deb built from this fork (commit ${{ github.sha }}). The installer downloads hestia_amd64.deb / hestia_arm64.deb from the latest release. Unsigned .deb (no apt repository signing); verify with SHA256SUMS.txt." \
+            --latest
