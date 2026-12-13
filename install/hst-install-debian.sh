@@ -2,8 +2,7 @@
 
 # ======================================================== #
 #
-# Hestia Control Panel Installer for Debian
-# https://www.hestiacp.com/
+# CodeCloudBD Panel Installer for Debian
 #
 # Currently Supported Versions:
 # Debian 12 13
@@ -57,7 +56,7 @@ case "$os" in
 		os_id="debian${release}"
 		;;
 	*)
-		echo "Error: unsupported distribution for determining Hestia version ($os)"
+		echo "Error: unsupported distribution for determining panel version ($os)"
 		exit 1
 		;;
 esac
@@ -499,7 +498,7 @@ fi
 
 # Check repository availability
 wget --quiet "https://$RHOST" -O /dev/null
-check_result $? "Unable to connect to the Hestia APT repository"
+check_result $? "Unable to connect to the package repository"
 
 # Roundcube, the File Manager and phpPgAdmin are downloaded from GitHub, which
 # can't be reached over IPv6. IPv6-only servers need NAT64 and DNS64 for it.
@@ -590,11 +589,11 @@ if [ -z "$HESTIA_CHANNEL" ] && [ ! -d "$withdebs" ]; then
 		echo -e "\e[33mERROR: Install script version does not match package version!\e[0m"
 		echo -e "\e[33mPlease download the installer from the release branch in order to continue:\e[0m"
 		echo ""
-		echo -e "\e[33mhttps://raw.githubusercontent.com/hestiacp/hestiacp/release/install/hst-install.sh\e[0m"
+		echo -e "\e[33mhttps://raw.githubusercontent.com/sojib316-lab/codecloudbd-panel/main/install/hst-install.sh\e[0m"
 		echo ""
 		echo -e "\e[33mTo test pre-release versions, build the .deb packages and re-run the installer:\e[0m"
 		echo -e "  \e[33m./hst_autocompile.sh \e[1m--hestia branchname no\e[21m\e[0m"
-		echo -e "  \e[33m./hst-install.sh .. \e[1m--with-debs /tmp/hestiacp-src/debs\e[21m\e[0m"
+		echo -e "  \e[33m./hst-install.sh .. \e[1m--with-debs /tmp/codecloudbd-src/debs\e[21m\e[0m"
 		echo ""
 		check_result 1 "Installation aborted"
 	fi
@@ -614,7 +613,7 @@ case $architecture in
 		echo -e "\e[33mERROR: $architecture is currently not supported!\e[0m"
 		echo -e "\e[33mPlease verify the achitecture used is currenlty supported\e[0m"
 		echo ""
-		echo -e "\e[33mhttps://github.com/hestiacp/hestiacp/blob/main/README.md\e[0m"
+		echo -e "\e[33mhttps://github.com/sojib316-lab/codecloudbd-panel/blob/main/README.md\e[0m"
 		echo ""
 		check_result 1 "Installation aborted"
 		;;
@@ -633,7 +632,7 @@ if [ -z "$withdebs" ] && [ "$CODECLOUDBD_UPSTREAM" != "yes" ]; then
 	if curl -fsSL "$ccp_deb_url" -o "$ccp_deb_dir/hestia_${ARCH}.deb"; then
 		withdebs="$ccp_deb_dir"
 	else
-		echo "WARNING: CodeCloudBD package download failed, falling back to upstream hestia package."
+		echo "WARNING: CodeCloudBD package download failed, falling back to the upstream package."
 	fi
 fi
 
@@ -1221,41 +1220,41 @@ echo
 # Install Hestia packages from local folder
 if [ -n "$withdebs" ] && [ -d "$withdebs" ]; then
 	echo "[ * ] Installing local package files..."
-	echo "    - hestia core package"
+	echo "    - CodeCloudBD core package"
 	dpkg -i $withdebs/hestia_*.deb >> $LOG 2>&1
-	check_result $? "Failed to install hestia package from $withdebs. See $LOG for details."
+	check_result $? "Failed to install core package from $withdebs. See $LOG for details."
 	# Keep upstream apt from replacing the branded package on upgrade
 	apt-mark hold hestia >> $LOG 2>&1
 
 	if [ -z $(ls $withdebs/hestia-php_*.deb 2> /dev/null) ]; then
-		echo "    - hestia-php backend package (from apt)"
+		echo "    - PHP backend package (from apt)"
 		apt-get -y install hestia-php >> $LOG 2>&1
-		check_result $? "Failed to install hestia-php package from apt. See $LOG for details."
+		check_result $? "Failed to install PHP backend package from apt. See $LOG for details."
 	else
-		echo "    - hestia-php backend package"
+		echo "    - PHP backend package"
 		dpkg -i $withdebs/hestia-php_*.deb >> $LOG 2>&1
-		check_result $? "Failed to install hestia-php package from $withdebs. See $LOG for details."
+		check_result $? "Failed to install PHP backend package from $withdebs. See $LOG for details."
 	fi
 
 	if [ -z $(ls $withdebs/hestia-nginx_*.deb 2> /dev/null) ]; then
-		echo "    - hestia-nginx backend package (from apt)"
+		echo "    - web backend package (from apt)"
 		apt-get -y install hestia-nginx >> $LOG 2>&1
-		check_result $? "Failed to install hestia-nginx package from apt. See $LOG for details."
+		check_result $? "Failed to install web backend package from apt. See $LOG for details."
 	else
-		echo "    - hestia-nginx backend package"
+		echo "    - web backend package"
 		dpkg -i $withdebs/hestia-nginx_*.deb >> $LOG 2>&1
-		check_result $? "Failed to install hestia-nginx package from $withdebs. See $LOG for details."
+		check_result $? "Failed to install web backend package from $withdebs. See $LOG for details."
 	fi
 
 	if [ "$webterminal" = "yes" ]; then
 		if [ -z $(ls $withdebs/hestia-web-terminal_*.deb 2> /dev/null) ]; then
-			echo "    - hestia-web-terminal package (from apt)"
+			echo "    - web terminal package (from apt)"
 			apt-get -y install hestia-web-terminal >> $LOG 2>&1
-			check_result $? "Failed to install hestia-web-terminal package from apt. See $LOG for details."
+			check_result $? "Failed to install web terminal package from apt. See $LOG for details."
 		else
-			echo "    - hestia-web-terminal"
+			echo "    - web terminal package"
 			dpkg -i $withdebs/hestia-web-terminal_*.deb >> $LOG 2>&1
-			check_result $? "Failed to install hestia-web-terminal package from $withdebs. See $LOG for details."
+			check_result $? "Failed to install web terminal package from $withdebs. See $LOG for details."
 		fi
 	fi
 fi
@@ -1749,9 +1748,9 @@ if [ "$apache" = 'yes' ]; then
 		a2enmod mpm_itk > /dev/null 2>&1
 	fi
 
-	echo "# Powered by hestia" > /etc/apache2/sites-available/default
-	echo "# Powered by hestia" > /etc/apache2/sites-available/default-ssl
-	echo "# Powered by hestia" > /etc/apache2/ports.conf
+	echo "# Powered by CodeCloudBD Panel" > /etc/apache2/sites-available/default
+	echo "# Powered by CodeCloudBD Panel" > /etc/apache2/sites-available/default-ssl
+	echo "# Powered by CodeCloudBD Panel" > /etc/apache2/ports.conf
 	echo -e "/home\npublic_html/cgi-bin" > /etc/apache2/suexec/www-data
 	touch /var/log/apache2/access.log /var/log/apache2/error.log
 	mkdir -p /var/log/apache2/domains
@@ -2576,7 +2575,7 @@ fi
 # Starting Hestia service
 update-rc.d hestia defaults
 systemctl start hestia
-check_result $? "hestia start failed"
+check_result $? "panel service start failed"
 chown hestiaweb:hestiaweb $HESTIA/data/sessions
 
 # Create backup folder and set correct permission

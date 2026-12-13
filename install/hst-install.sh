@@ -2,9 +2,8 @@
 
 # ======================================================== #
 #
-# Hestia Control Panel Installation Routine
+# CodeCloudBD Panel Installation Routine
 # Automatic OS detection wrapper
-# https://www.hestiacp.com/
 #
 # Currently Supported Operating Systems:
 #

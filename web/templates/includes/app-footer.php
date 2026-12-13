@@ -3,7 +3,7 @@
 		<p>
 			CodeCloudBD Panel
 			v<?= $_SESSION["VERSION"] ?>
-			&middot; Fork of HestiaCP (GPL v3)
+			&middot; Based on HestiaCP (GPL v3)
 		</p>
 	</div>
 </footer>

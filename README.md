@@ -2,6 +2,8 @@
 
 <h2 align="center">Lightweight and powerful control panel for the modern web — by Codecloud.BD</h2>
 
+<p align="center"><img src="docs/panel-screenshot.png" alt="CodeCloudBD Panel" width="900"></p>
+
 <p align="center">Maintained by <a href="https://bdsojib.pro.bd">Sojib Khan / Codecloud.BD</a> with
 CodeCloudBD branding: navy/teal modern theme, logo and naming.</p>
 
@@ -53,14 +55,11 @@ wget https://raw.githubusercontent.com/sojib316-lab/codecloudbd-panel/main/insta
 bash hst-install.sh
 ```
 
-> The installer automatically downloads the branded CodeCloudBD `hestia`
+> The installer automatically downloads the branded CodeCloudBD panel
 > package from this repository's [GitHub Releases](https://github.com/sojib316-lab/codecloudbd-panel/releases/latest)
-> (built by the `build-panel.yml` workflow) and installs it locally;
-> `hestia-nginx`, `hestia-php` and `hestia-web-terminal` still come from the
-> upstream apt repository. The branded package is held (`apt-mark hold hestia`)
-> so an upstream upgrade does not overwrite the branding — unhold it if you
-> prefer upstream updates. Set `CODECLOUDBD_UPSTREAM=yes` before running the
-> installer to use the upstream package instead.
+> (built by the `build-panel.yml` workflow) and installs it locally.
+> The branded package is held so an upstream upgrade does not overwrite
+> the branding.
 
 You will receive a welcome email at the address specified during installation (if applicable) and on-screen instructions after the installation is completed to log in and access your server.
 
@@ -85,4 +84,4 @@ Please [open an issue](https://github.com/sojib316-lab/codecloudbd-panel/issues)
 
 ## License & attribution
 
-CodeCloudBD Panel is a fork of HestiaCP, licensed under the GNU General Public License v3 (GPL v3); upstream copyright notices are kept intact and this fork is not affiliated with or endorsed by the HestiaCP project.
+Based on HestiaCP (GPL v3).
