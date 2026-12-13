@@ -12,14 +12,14 @@
 	--animate-duration: 300ms;
 	--font-family: "Exo", system-ui;
 	--font-family-monospace: "Inconsolata", "Lucida Console", "Monaco", monospace;
-	--border-radius-base: 4px;
+	--border-radius-base: 12px;
 
 	/* Colors */
-	--color-text: #7c7c7c;
+	--color-text: #475569;
 	--color-text-link: #0f766e;
 	--color-text-link-hover: #14b8a6;
-	--color-text-heading: #4b4b4b;
-	--color-background: #fff;
+	--color-text-heading: #0f2a3d;
+	--color-background: #eef2f7;
 
 	/* Alerts */
 	--alert-border-color: #fff;
@@ -2733,3 +2733,34 @@
 	max-height: 300px;
 	overflow: auto;
 }
+
+/* CodeCloudBD Panel — modern familiar hosting-panel look (CSS only) */
+body { background: #eef2f7; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .01em; }
+.top-bar { height: 48px; border-bottom: 3px solid #14b8a6; box-shadow: 0 6px 18px rgb(11 18 32 / 25%); }
+.app-header { padding-top: 48px; }
+.container { max-width: 1180px; }
+.main-menu { background: #fff; border-radius: 0 0 14px 14px; box-shadow: 0 8px 24px rgb(15 42 61 / 10%); }
+.main-menu-item-link { border-radius: 10px; }
+.card, .panel, .box-collapse, .stats-item, .server-summary, .form-container, .login {
+  background: #fff; border: 1px solid #dbe4ee; border-radius: 14px;
+  box-shadow: 0 8px 24px rgb(15 42 61 / 10%);
+}
+.card { transition: transform .15s ease, box-shadow .15s ease; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgb(15 42 61 / 16%); }
+.card-thumb { background: linear-gradient(160deg, #f0fdfa, #e0f2fe); border-bottom: 3px solid #14b8a6; }
+.card-title { color: #0f2a3d; font-weight: 700; }
+.button { border-radius: 999px; border: 1px solid #0f766e; color: #fff; text-shadow: none;
+  background: linear-gradient(180deg, #14b8a6, #0f766e); box-shadow: 0 4px 12px rgb(15 118 110 / 30%); padding: 6px 22px; }
+.button:hover { color: #fff; border-color: #115e59; background: linear-gradient(180deg, #2dd4bf, #0f766e); }
+.button-secondary { color: #0f2a3d; border-color: #cbd5e1; background: #fff; box-shadow: 0 2px 8px rgb(15 42 61 / 10%); }
+.button-secondary:hover { color: #0f766e; background: #f0fdfa; }
+.form-control, .form-select, .toolbar-search input { border-radius: 10px; border: 1px solid #cbd5e1; padding: 8px 12px; background: #fff; }
+.form-control:focus, .form-select:focus { outline: 2px solid rgb(20 184 166 / 45%); border-color: #14b8a6; }
+.units-table { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgb(15 42 61 / 10%); }
+.units-table-header { background: linear-gradient(90deg, #0b1220, #134e4a); color: #fff; }
+.units-table-row:hover { background: #f0fdfa; }
+.toolbar { background: #fff; border-radius: 14px; box-shadow: 0 8px 24px rgb(15 42 61 / 8%); padding: 10px 14px; }
+.tabs-item { border-radius: 10px 10px 0 0; }
+.alert, .inline-alert, .modal { border-radius: 14px; box-shadow: 0 10px 28px rgb(15 42 61 / 18%); }
+.login-title { color: #0f2a3d; font-weight: 800; }
+.app-footer { color: #64748b; }
