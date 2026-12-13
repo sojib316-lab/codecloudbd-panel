@@ -1,6 +1,7 @@
 		</main>
 		<?php require $_SERVER["HESTIA"] . "/web/templates/includes/app-footer.php"; ?>
-	</div> <?php // Closes `<div class="app">` in header.php ?>
+	</div></div>
+	</div> <?php // Closes cc-layout / app ?>
 <?php if (
 	$_SESSION["userContext"] === "admin" &&
 	$_SESSION["POLICY_SYSTEM_HIDE_SERVICES"] !== "yes" &&
