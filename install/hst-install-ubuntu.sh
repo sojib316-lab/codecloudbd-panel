@@ -609,6 +609,23 @@ case $architecture in
 		;;
 esac
 
+# CodeCloudBD Panel: download the branded "hestia" package from this fork's
+# GitHub Releases and install it via the local-debs path below, so the panel
+# UI carries CodeCloudBD branding. hestia-nginx/hestia-php/hestia-web-terminal
+# still come from the upstream apt repository. Set CODECLOUDBD_UPSTREAM=yes
+# to skip this and use the upstream hestia package instead.
+if [ -z "$withdebs" ] && [ "$CODECLOUDBD_UPSTREAM" != "yes" ]; then
+	ccp_deb_dir="/tmp/codecloudbd-debs"
+	mkdir -p "$ccp_deb_dir"
+	ccp_deb_url="https://github.com/sojib316-lab/codecloudbd-panel/releases/latest/download/hestia_${ARCH}.deb"
+	echo "[ * ] Downloading CodeCloudBD Panel package..."
+	if curl -fsSL "$ccp_deb_url" -o "$ccp_deb_dir/hestia_${ARCH}.deb"; then
+		withdebs="$ccp_deb_dir"
+	else
+		echo "WARNING: CodeCloudBD package download failed, falling back to upstream hestia package."
+	fi
+fi
+
 #----------------------------------------------------------#
 #                       Brief Info                         #
 #----------------------------------------------------------#
@@ -1202,6 +1219,8 @@ if [ -n "$withdebs" ] && [ -d "$withdebs" ]; then
 	echo "    - hestia core package"
 	dpkg -i $withdebs/hestia_*.deb >> $LOG 2>&1
 	check_result $? "Failed to install hestia package from $withdebs. See $LOG for details."
+	# Keep upstream apt from replacing the branded package on upgrade
+	apt-mark hold hestia >> $LOG 2>&1
 
 	if [ -z $(ls $withdebs/hestia-php_*.deb 2> /dev/null) ]; then
 		echo "    - hestia-php backend package (from apt)"

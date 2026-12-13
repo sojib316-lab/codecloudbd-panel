@@ -53,6 +53,15 @@ wget https://raw.githubusercontent.com/sojib316-lab/codecloudbd-panel/main/insta
 bash hst-install.sh
 ```
 
+> The installer automatically downloads the branded CodeCloudBD `hestia`
+> package from this repository's [GitHub Releases](https://github.com/sojib316-lab/codecloudbd-panel/releases/latest)
+> (built by the `build-panel.yml` workflow) and installs it locally;
+> `hestia-nginx`, `hestia-php` and `hestia-web-terminal` still come from the
+> upstream apt repository. The branded package is held (`apt-mark hold hestia`)
+> so an upstream upgrade does not overwrite the branding — unhold it if you
+> prefer upstream updates. Set `CODECLOUDBD_UPSTREAM=yes` before running the
+> installer to use the upstream package instead.
+
 You will receive a welcome email at the address specified during installation (if applicable) and on-screen instructions after the installation is completed to log in and access your server.
 
 ### Custom installation
